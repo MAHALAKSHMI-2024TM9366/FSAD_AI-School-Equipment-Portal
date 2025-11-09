@@ -1,0 +1,240 @@
+/* Footer Styles */
+.footer {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: #ecf0f1;
+  padding: 40px 0 20px;
+  margin-top: auto;
+  border-top: 4px solid;
+  border-image: linear-gradient(45deg, #3498db, #e74c3c, #f39c12, #27ae60) 1;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+  padding: 20px;
+}
+
+.assignment-title {
+  color: #3498db;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.assignment-title i {
+  color: #f39c12;
+  margin-right: 10px;
+  animation: rotate 4s linear infinite;
+}
+
+.project-info {
+  margin-bottom: 25px;
+}
+
+.project-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #bdc3c7;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.team-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.team-member {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-member:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.team-member:hover:before {
+  left: 100%;
+}
+
+.team-member:nth-child(1) {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.team-member:nth-child(2) {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.team-member:nth-child(3) {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.team-member:nth-child(4) {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.team-member:nth-child(1):hover {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.team-member:nth-child(2):hover {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.team-member:nth-child(3):hover {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.team-member:nth-child(4):hover {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.footer-divider {
+  height: 2px;
+  background: linear-gradient(45deg, #3498db, #e74c3c, #f39c12, #27ae60);
+  margin: 30px auto;
+  width: 60%;
+  border-radius: 1px;
+  animation: dividerGlow 2s ease-in-out infinite alternate;
+}
+
+.copyright {
+  color: #95a5a6;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.copyright i {
+  color: #3498db;
+  margin-right: 5px;
+  animation: pulse 2s infinite;
+}
+
+/* Animations */
+@keyframes titleGlow {
+  0% {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(52, 152, 219, 0.3);
+  }
+  100% {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px rgba(52, 152, 219, 0.6);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dividerGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.6);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 0 15px;
+  }
+  
+  .assignment-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .project-label {
+    font-size: 16px;
+  }
+  
+  .team-members {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .team-member {
+    font-size: 14px;
+    padding: 10px 16px;
+    width: fit-content;
+  }
+  
+  .footer-divider {
+    width: 80%;
+  }
+  
+  .copyright {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .assignment-title {
+    font-size: 18px;
+  }
+  
+  .project-label {
+    font-size: 14px;
+  }
+  
+  .team-member {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+}
+
+/* Ensure footer sticks to bottom */
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.footer {
+  margin-top: auto;
+}

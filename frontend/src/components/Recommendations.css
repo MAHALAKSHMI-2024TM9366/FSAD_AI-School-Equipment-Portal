@@ -1,0 +1,17 @@
+.recommendations-card .recommendation-item {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.recommendation-item h6 {
+  font-weight: 600;
+}
+
+.score-badge {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.recommendation-item p {
+  margin-bottom: 0.25rem;
+}

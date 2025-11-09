@@ -1,0 +1,196 @@
+/* Animated Logo Styles */
+.animated-logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.animated-logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: pulse-glow 2s infinite alternate;
+}
+
+.rotating-icon {
+  font-size: 24px;
+  color: #fff;
+  animation: rotate 4s linear infinite;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 12px;
+  animation: sparkle 1.5s infinite;
+  pointer-events: none;
+}
+
+.sparkle-1 {
+  top: -8px;
+  right: -8px;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  bottom: -8px;
+  left: -8px;
+  animation-delay: 0.5s;
+}
+
+.sparkle-3 {
+  top: -8px;
+  left: -8px;
+  animation-delay: 1s;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.school-text {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.equipment-text {
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite reverse;
+}
+
+.portal-text {
+  font-size: 12px;
+  font-weight: 500;
+  background: linear-gradient(45deg, #a55eea, #fd79a8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+  animation-delay: 1s;
+}
+
+/* Animations */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(255, 107, 107, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(78, 205, 196, 0.4);
+  }
+  100% {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
+                0 0 25px rgba(69, 183, 209, 0.4);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .logo-container {
+    gap: 8px;
+  }
+  
+  .logo-icon {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .rotating-icon {
+    font-size: 18px;
+  }
+  
+  .school-text {
+    font-size: 16px;
+  }
+  
+  .equipment-text {
+    font-size: 12px;
+  }
+  
+  .portal-text {
+    font-size: 10px;
+  }
+  
+  .sparkle {
+    font-size: 10px;
+  }
+}
+
+/* Hover effects */
+.animated-logo:hover .rotating-icon {
+  animation-duration: 0.5s;
+}
+
+.animated-logo:hover .logo-icon {
+  background: linear-gradient(135deg, #feca57, #ff9ff3, #54a0ff);
+}
+
+.animated-logo:hover .sparkle {
+  animation-duration: 0.8s;
+}
+
+/* Focus states for accessibility */
+.animated-logo:focus {
+  outline: 2px solid #4ecdc4;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
